@@ -1,5 +1,5 @@
 {
-  "_comment": "Stand-in for GrowthBook's SDK payload for the test environment.",
+  "_comment": "Stand-in for GrowthBook's SDK payload for the UAT environment.",
   "features": {
     "promo-codes": { "defaultValue": true },
     "new-checkout-copy": { "defaultValue": false }

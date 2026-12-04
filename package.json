@@ -6,6 +6,7 @@
   "description": "Demo Shop: a small app used to demo QA Desk.",
   "scripts": {
     "start": "node server.mjs",
+    "start:dev": "APP_ENV=dev node server.mjs",
     "start:prod": "APP_ENV=prod node server.mjs",
     "test": "node --test"
   }

@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Demo Shop: a tiny app used to demo QA Desk. APP_ENV=test|prod picks the flag set.
+// Demo Shop: a tiny app used to demo QA Desk. APP_ENV=dev|uat|prod picks the flag set and port.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ENV = process.env.APP_ENV === "prod" ? "prod" : "test";
-const PORT = Number(process.env.PORT || (ENV === "prod" ? 4181 : 4180));
+const PORTS = { dev: 4182, uat: 4180, prod: 4181 };
+const ENV = PORTS[process.env.APP_ENV] ? process.env.APP_ENV : "uat";
+const PORT = Number(process.env.PORT || PORTS[ENV]);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
 
 http
