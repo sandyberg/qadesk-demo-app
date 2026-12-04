@@ -9,6 +9,11 @@
     <div id="lines"></div>
     <p>Subtotal: <strong id="subtotal"></strong></p>
     <p>Shipping: <strong id="shipping"></strong></p>
+    <div id="promo-box" hidden>
+      <p><label for="promo">Promo code</label><br><input id="promo"> <button id="apply">Apply</button></p>
+      <p id="promo-msg"></p>
+      <p>Discount: <strong id="discount"></strong></p>
+    </div>
     <p>Total: <strong id="total"></strong></p>
     <p id="progress" class="muted"></p>
     <button id="clear">Empty cart</button>
@@ -18,6 +23,9 @@
 <script type="module">
   import { PRODUCTS } from "/products.js";
   import { loadCart, saveCart, subtotal, shipping, total, shippingProgress } from "/cart.js";
+  import { loadFlags, isOn } from "/flags.js";
+  import { applyPromo } from "/promo.js";
+  let promoCode = "";
   function render() {
     const items = loadCart();
     document.getElementById("lines").innerHTML = items.length
@@ -26,12 +34,19 @@
     const sub = subtotal(items);
     document.getElementById("subtotal").textContent = "$" + sub;
     document.getElementById("shipping").textContent = shipping(sub) ? "$" + shipping(sub) : "Free";
-    document.getElementById("total").textContent = "$" + total(items);
+    const promo = isOn("promo-codes") ? applyPromo(promoCode, sub) : { discount: 0, message: "" };
+    document.getElementById("promo-msg").textContent = promo.message;
+    document.getElementById("promo-msg").className = promo.ok ? "ok" : "error";
+    document.getElementById("discount").textContent = "-$" + promo.discount;
+    document.getElementById("total").textContent = "$" + (total(items) - promo.discount);
     const prog = document.getElementById("progress");
     prog.textContent = items.length ? shippingProgress(sub) : "";
     prog.className = shipping(sub) === 0 && items.length ? "ok" : "muted";
   }
   document.getElementById("clear").onclick = () => { saveCart([]); render(); };
+  document.getElementById("apply").onclick = () => { promoCode = document.getElementById("promo").value; render(); };
+  await loadFlags();
+  document.getElementById("promo-box").hidden = !isOn("promo-codes");
   render();
 </script>
 </body>

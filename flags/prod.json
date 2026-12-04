@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in for GrowthBook's SDK payload for the prod environment.",
+  "features": {
+    "promo-codes": { "defaultValue": false },
+    "new-checkout-copy": { "defaultValue": false }
+  }
+}
