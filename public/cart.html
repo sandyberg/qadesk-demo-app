@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Demo Shop – Cart</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a href="/"><strong>Demo Shop</strong></a><nav><a href="/login.html">Sign in</a></nav></header>
+<main>
+  <h1>Your cart</h1>
+  <div class="card">
+    <div id="lines"></div>
+    <p>Subtotal: <strong id="subtotal"></strong></p>
+    <p>Shipping: <strong id="shipping"></strong></p>
+    <p>Total: <strong id="total"></strong></p>
+    <p id="progress" class="muted"></p>
+    <button id="clear">Empty cart</button>
+  </div>
+</main>
+<footer>Demo Shop v1.4.0</footer>
+<script type="module">
+  import { PRODUCTS } from "/products.js";
+  import { loadCart, saveCart, subtotal, shipping, total, shippingProgress } from "/cart.js";
+  function render() {
+    const items = loadCart();
+    document.getElementById("lines").innerHTML = items.length
+      ? items.map((l) => `<p>${PRODUCTS.find((p) => p.id === l.id)?.name} × ${l.qty}</p>`).join("")
+      : "<p class='muted'>Your cart is empty.</p>";
+    const sub = subtotal(items);
+    document.getElementById("subtotal").textContent = "$" + sub;
+    document.getElementById("shipping").textContent = shipping(sub) ? "$" + shipping(sub) : "Free";
+    document.getElementById("total").textContent = "$" + total(items);
+    document.getElementById("progress").textContent = items.length ? shippingProgress(sub) : "";
+  }
+  document.getElementById("clear").onclick = () => { saveCart([]); render(); };
+  render();
+</script>
+</body>
+</html>
