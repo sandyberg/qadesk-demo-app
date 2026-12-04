@@ -25,6 +25,7 @@
   import { loadCart, saveCart, subtotal, shipping, total, shippingProgress } from "/cart.js";
   import { loadFlags, isOn } from "/flags.js";
   import { applyPromo } from "/promo.js";
+  import { money } from "/money.js";
   let promoCode = "";
   function render() {
     const items = loadCart();
@@ -32,13 +33,13 @@
       ? items.map((l) => `<p>${PRODUCTS.find((p) => p.id === l.id)?.name} × ${l.qty}</p>`).join("")
       : "<p class='muted'>Your cart is empty.</p>";
     const sub = subtotal(items);
-    document.getElementById("subtotal").textContent = "$" + sub;
-    document.getElementById("shipping").textContent = shipping(sub) ? "$" + shipping(sub) : "Free";
+    document.getElementById("subtotal").textContent = money(sub);
+    document.getElementById("shipping").textContent = shipping(sub) ? money(shipping(sub)) : "Free";
     const promo = isOn("promo-codes") ? applyPromo(promoCode, sub) : { discount: 0, message: "" };
     document.getElementById("promo-msg").textContent = promo.message;
     document.getElementById("promo-msg").className = promo.ok ? "ok" : "error";
-    document.getElementById("discount").textContent = "-$" + promo.discount;
-    document.getElementById("total").textContent = "$" + (total(items) - promo.discount);
+    document.getElementById("discount").textContent = "-" + money(promo.discount);
+    document.getElementById("total").textContent = money(total(items) - promo.discount);
     const prog = document.getElementById("progress");
     prog.textContent = items.length ? shippingProgress(sub) : "";
     prog.className = shipping(sub) === 0 && items.length ? "ok" : "muted";
