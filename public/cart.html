@@ -27,7 +27,9 @@
     document.getElementById("subtotal").textContent = "$" + sub;
     document.getElementById("shipping").textContent = shipping(sub) ? "$" + shipping(sub) : "Free";
     document.getElementById("total").textContent = "$" + total(items);
-    document.getElementById("progress").textContent = items.length ? shippingProgress(sub) : "";
+    const prog = document.getElementById("progress");
+    prog.textContent = items.length ? shippingProgress(sub) : "";
+    prog.className = shipping(sub) === 0 && items.length ? "ok" : "muted";
   }
   document.getElementById("clear").onclick = () => { saveCart([]); render(); };
   render();
