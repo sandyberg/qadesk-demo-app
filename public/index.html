@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta charset="utf-8"><title>Demo Shop</title><link rel="stylesheet" href="/style.css"></head>
 <body>
-<header><strong>Demo Shop</strong><nav><a href="/login.html">Sign in</a></nav></header>
+<header><strong>Demo Shop</strong><nav><a href="/login.html">Sign in</a> · <a href="/cart.html">Cart (<span id="count">0</span>)</a></nav></header>
 <main>
   <h1>Products</h1>
   <div class="products" id="products"></div>
@@ -10,13 +10,17 @@
 <footer>Demo Shop v1.4.0</footer>
 <script type="module">
   import { PRODUCTS } from "/products.js";
+  import { addToCart, loadCart } from "/cart.js";
+  const count = () => (document.getElementById("count").textContent = loadCart().reduce((n, l) => n + l.qty, 0));
   const el = document.getElementById("products");
   for (const p of PRODUCTS) {
     const d = document.createElement("div");
     d.className = "card";
-    d.innerHTML = `<h3>${p.name}</h3><p>$${p.price.toFixed(2)}</p>`;
+    d.innerHTML = `<h3>${p.name}</h3><p>$${p.price.toFixed(2)}</p><button data-id="${p.id}">Add to cart</button>`;
+    d.querySelector("button").onclick = () => { addToCart(p.id); count(); };
     el.append(d);
   }
+  count();
 </script>
 </body>
 </html>
