@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Demo Shop</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><strong>Demo Shop</strong></header>
+<main>
+  <h1>Products</h1>
+  <div class="products" id="products"></div>
+</main>
+<footer>Demo Shop v1.4.0</footer>
+<script type="module">
+  import { PRODUCTS } from "/products.js";
+  const el = document.getElementById("products");
+  for (const p of PRODUCTS) {
+    const d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<h3>${p.name}</h3><p>$${p.price.toFixed(2)}</p>`;
+    el.append(d);
+  }
+</script>
+</body>
+</html>
