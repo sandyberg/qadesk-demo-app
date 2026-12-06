@@ -16,10 +16,11 @@
 </main>
 <footer>Demo Shop v1.4.0</footer>
 <script type="module">
-  import { checkLogin } from "/auth.js";
-  document.getElementById("form").addEventListener("submit", (e) => {
+  document.getElementById("form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const r = checkLogin(document.getElementById("email").value, document.getElementById("password").value);
+    const email = document.getElementById("email").value, password = document.getElementById("password").value;
+    const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, password }) })
+      .then((x) => x.json()).catch(() => ({ ok: false, message: "Couldn't reach Demo Shop. Try again." }));
     const msg = document.getElementById("message");
     msg.className = r.ok ? "ok" : "error";
     msg.textContent = r.message;
