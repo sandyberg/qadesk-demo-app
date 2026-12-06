@@ -1,7 +1,7 @@
 {
-  "_comment": "Stand-in for GrowthBook's SDK payload for the prod environment.",
+  "_comment": "Stand-in for GrowthBook's SDK payload for the prod environment. promo-codes is rolling out to 10% of users (the demo shop itself only reads defaultValue).",
   "features": {
-    "promo-codes": { "defaultValue": false },
+    "promo-codes": { "defaultValue": false, "rules": [{ "force": true, "coverage": 0.1, "hashAttribute": "id" }] },
     "new-checkout-copy": { "defaultValue": false }
   }
 }
